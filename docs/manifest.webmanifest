@@ -1,0 +1,14 @@
+{
+  "name":"Claude Code Yapılandırma Denetçisi",
+  "short_name":"Denetçi",
+  "lang":"tr",
+  "start_url":"./",
+  "display":"standalone",
+  "theme_color":"#10493e",
+  "background_color":"#f2f5f2",
+  "icons":[
+    {"src":"ikon.svg","sizes":"any","type":"image/svg+xml"},
+    {"src":"192.png","sizes":"192x192","type":"image/png"},
+    {"src":"512.png","sizes":"512x512","type":"image/png"}
+  ]
+}

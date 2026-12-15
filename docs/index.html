@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10493e">
+<title>Claude Code Yapılandırma Denetçisi</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./ikon.svg">
+<link rel="stylesheet" href="./stil.css">
+<header><div class="satir"><img src="ikon.svg" width="42" height="42" alt=""><strong>Claude Code</strong><span>Yerel denetim</span></div></header>
+<main>
+<h1>Yapılandırma denetçisi</h1>
+<p>MCP sunucularını, izinleri, becerileri ve kurulum betiklerini cihazınızda denetleyin.</p>
+<p class="soluk"><strong>Bu araç neyi yapmaz?</strong> Paket sürümlerini internetten doğrulamaz. Sunucu kodunu çalıştırmaz veya incelemez.</p>
+<div class="duzen">
+<aside>
+<section>
+<h2>Dosya ekle</h2>
+<div id="birak">
+<svg width="36" height="36" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 21v6h22v-6M16 22V4m-8 8 8-8 8 8"/></svg>
+<strong>Dosyaları buraya bırakın</strong>
+<button id="sec" class="ana">Dosya seç</button><input hidden type="file" multiple id="dosyalar" aria-label="Yapılandırma dosyaları">
+</div>
+<div class="satir"><button id="ornek">Örnekleri yükle</button></div>
+<details><summary>Metin yapıştır</summary>
+<form id="form" autocomplete="off">
+<label>Dosya adı (isteğe bağlı)<input id="ad" placeholder=".mcp.json"></label>
+<label>Dosya içeriği<textarea id="icerik" required rows="7" spellcheck="false"></textarea></label>
+<button class="ana">Ekle ve denetle</button></form></details>
+<div id="liste"></div>
+</section>
+<section>
+<h2>Denetim ayarları</h2>
+<label>Platform<select id="platform"><option value="hepsi">Tüm platformlar</option><option value="windows">Windows</option><option value="macos">macOS</option><option value="linux">Linux</option></select></label>
+<details><summary id="kapaliBaslik">Kapalı kurallar</summary><div id="kapali"></div></details>
+<label><input type="checkbox" id="sakla"> Bu cihazda sakla</label>
+<small>Yalnızca platform ve kapatılan kurallar saklanır. Dosyalar bellekte kalır.</small>
+<button id="sil">Verilerimi sil</button>
+</section>
+</aside>
+<div>
+<section>
+<div class="satir"><h2>Bulgular</h2><select id="filtre" aria-label="Öneme göre filtrele"><option value="">Tüm önem düzeyleri</option><option value="kritik">Kritik</option><option value="uyari">Uyarı</option><option value="bilgi">Bilgi</option></select></div>
+<p id="ozet"></p><div id="bulgular"></div>
+</section>
+<section id="sonraki" hidden>
+<h2>Güvenli düzeltmeler</h2>
+<p>Önizleme ve indirilen dosyalarda algılanan gizli değerler maskelenir. Değişken desteğini istemcinizde kontrol edin.</p>
+<div id="duzelt"></div>
+<h2>Rapor</h2><div id="rapor" class="satir"></div>
+<h2>Claude’da ikinci görüş</h2>
+<p>İstemi gözden geçirin. Claude’da açtığınızda maskelenmiş içerik URL üzerinden paylaşılır ve tarayıcı geçmişinde kalabilir.</p>
+<label>İstem<textarea readonly rows="5" id="istem"></textarea></label>
+<div class="satir"><button id="kopya">İstemi kopyala</button><a id="ac" target="_blank" rel="noopener noreferrer">Claude’da aç ↗</a></div>
+<label>Claude yanıtı<textarea autocomplete="off" id="yanit" rows="4" spellcheck="false"></textarea></label>
+<button id="coz">Yanıtı değerlendir</button><div id="sonuc"></div>
+</section>
+</div></div>
+<div id="durum" role="status"></div>
+<dialog id="elle"><label>Metni elle kopyalayın<textarea id="metin" readonly rows="10"></textarea></label><button id="kapat">Kapat</button></dialog>
+</main>
+<script type="module" src="./app.js"></script>
+</html>

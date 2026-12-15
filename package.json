@@ -1,0 +1,1 @@
+{"type":"module","bin":{"claude-denetle":"cli.js"},"scripts":{"test":"node --test"}}
