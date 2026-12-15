@@ -55,7 +55,7 @@ test('PWA kurulumu PNG olmadan da tamamlanır',async()=>{
   }
   const olay={},liste=[]
   const caches={open:async surum=>{
-    assert.equal(surum,'claude-yapilandirma-denetcisi-v1')
+    assert.equal(surum,'claude-yapilandirma-denetcisi-v2')
     return {addAll:async a=>liste.push(...a),add:async x=>{liste.push(x);throw Error()}}
   }}
   runInNewContext(oku('sw.js').toString(),{self:{addEventListener:(k,f)=>{olay[k]=f}},caches})

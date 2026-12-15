@@ -1,4 +1,4 @@
-const surum='claude-yapilandirma-denetcisi-v1'
+const surum='claude-yapilandirma-denetcisi-v2'
 const dosyalar=['./','index.html','app.js','stil.css','ikon.svg','manifest.webmanifest',
   'lib/claude.js','lib/dosya.js','lib/duzelt.js','lib/gizli.js','lib/jsonc.js','lib/kaynaklar.js',
   'lib/kurallar.js','lib/ornek.js','lib/rapor.js','lib/skill.js','lib/tablo.js']

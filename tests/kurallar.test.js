@@ -86,3 +86,16 @@ test('gerçekçi yapılandırmalarda yanlış alarm yok', () => {
   assert.ok(kimlikler([dosya('.mcp.json',{mcpServers:{github:{type:'http',url:'https://api.githubcopilot.com/mcp/'}}}),
     dosya('~/.claude.json',{mcpServers:{github:ortak}})]).includes('MCP013'))
 })
+
+test('yardımcı betik yolları gizli sayılmaz; yorumlayıcı izinleri geniş sayılır ve satıra göre toplanır', () => {
+  const sonuc = dosyalar => denetle(dosyalar,{platform:'linux'})
+  const kimlik = b => b.kural?.kimlik ?? b.kimlik
+  assert.deepEqual(sonuc([dosya('.claude/settings.local.json',{apiKeyHelper:'~/.claude/anahtar.sh'})]).map(kimlik), [])
+  const tekSatir = {ad:'.claude/settings.json',icerik:'{"permissions":{"allow":["Bash(git:*)","Bash(python3:*)","Bash(npm run test:*)"]}}'}
+  const b = sonuc([tekSatir]).filter(x=>kimlik(x)==='AYR002')
+  assert.equal(b.length, 1)
+  assert.match(JSON.stringify(b[0]), /Bash\(git:\*\), Bash\(python3:\*\)/)
+  const cok = sonuc([izin('Bash(node:*)','Bash(npm run test:*)','Bash(curl:*)')]).filter(x=>kimlik(x)==='AYR002')
+  assert.equal(cok.length, 2)
+  assert.ok(!JSON.stringify(cok[0]).includes('curl') || !JSON.stringify(cok[0]).includes('node'))
+})

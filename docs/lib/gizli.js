@@ -44,7 +44,7 @@ export function gizliler(veri) {
     const deger = kalan.slice(bearer.length).trim()
     if (yerTutucu(deger) && !s.match(bilinen)) return
     const es = s.match(bilinen)
-    if (!bearer && !es && !(hassas.test(ad) && !/^(?:authors?|keywords|bypassPermissions|allowedTools)$/i.test(ad)) && maskele(s) === s) return
+    if (!bearer && !es && !(hassas.test(ad) && !/^(?:authors?|keywords|bypassPermissions|allowedTools|\w*Helper|awsAuthRefresh|awsCredentialExport)$/i.test(ad) && !/^(?:~|\.{0,2}\/|[A-Za-z]:[\\/])[^\s]*$/.test(deger)) && maskele(s) === s) return
     if (/^authorization$/i.test(ad) || /^\d+$/.test(ad)) ad = /^gh[po]_|^github_pat_/.test(deger) ? 'GITHUB_TOKEN' : 'API_TOKEN'
     if (ad.match(bilinen)) ad = 'API_TOKEN'
     ad = ad.replace(/^-+/,'').replace(/\W/g,'_').toUpperCase()

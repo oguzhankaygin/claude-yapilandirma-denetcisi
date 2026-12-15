@@ -24,14 +24,17 @@ function dengeli(s) {
   }
   return !n
 }
-function ayarlar(v, ekle, ortam) {
+function ayarlar(v, ekle, ortam, satirBul = () => 0) {
   const p = v.permissions ?? {}
   if (p.defaultMode==='bypassPermissions') ekle('AYR001','permissions.defaultMode','bypassPermissions')
+  // Tek satıra yazılmış izin listesinde tüm geniş izinler tek bulguda görünsün (bulgu satır başına bir kez).
+  const genis = []
   for (const grup of ['allow','deny','ask']) liste(p[grup]).map(dize).forEach((s,i)=>{
     const yol = `permissions.${grup}.${i}`
     if (!dengeli(s)) ekle('AYR008',yol,'Parantez')
-    if (grup==='allow' && /^Bash(?:\((?:\*|\*:\*|(?:curl|wget|sudo|rm|git push):\*)\))?$/.test(s)) ekle('AYR002',yol,s)
+    if (grup==='allow' && /^Bash(?:\((?:\*|\*:\*|(?:curl|wget|sudo|rm|git|git push|python3?|node|bash|sh|zsh|pwsh|powershell|npx|eval):\*)\))?$/.test(s)) genis.push([yol,s])
   })
+  for (const [yol] of genis) ekle('AYR002',yol,genis.filter(([y])=>satirBul(y)===satirBul(yol)).map(([,s])=>s).join(', '))
   if (ortam && !liste(p.deny).some(s=>/^Read\((?:\.\/)?\.env(?:\*|\.?\.\*)?\)$/.test(dize(s)))) ekle('AYR003','permissions','.env')
   if (v.enableAllProjectMcpServers===true) ekle('AYR004','enableAllProjectMcpServers','enableAllProjectMcpServers')
   function hook(x,yol) {
@@ -131,7 +134,7 @@ export function denetle(dosyalar,{platform='hepsi',envVar=false}={}) {
       gizliAlanlar.set(yol,g.maske)
       ekle(ad.endsWith('settings.local.json')?'AYR007':'MCP006',yol,g.maske)
     }
-    if (tur==='settings') ayarlar(v,ekle,ortam)
+    if (tur==='settings') ayarlar(v,ekle,ortam,yol=>konumlar.get(yol)?.satir)
     if (tur==='package') for (const k of ['preinstall','install','postinstall','prepare']) {
       const m = /\b(?:curl|wget|node\s+-e|bash\s+-c|powershell|base64)\b/i.exec(dize(v.scripts?.[k]))
       if (m) ekle('PKG001','scripts.'+k,k+' → '+m[0])
